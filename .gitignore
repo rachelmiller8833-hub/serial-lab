@@ -1,0 +1,8 @@
+# Build artifacts
+serial_lab
+src/*.o
+
+# Editor / OS noise
+*.swp
+*.tmp
+.DS_Store

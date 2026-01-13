@@ -1,25 +1,30 @@
 # Serial Lab
 
-## Overview
-Serial Lab is a command-line tool designed to communicate with serial-connected devices.
-It allows sending commands, receiving responses, handling timeouts, and validating device behavior.
-The project is developed with a strong focus on reliability, testability, and real-world usage.
+Serial Lab is a command-line tool for communicating with external devices over a serial interface.
+The project is developed incrementally and includes a full device simulation and automated testing.
 
-## Motivation
-The goal of this project is to practice low-level I/O, device communication,
-and building reliable developer tools, while combining C system programming
-with Python-based automation and testing.
+## Current Status
 
-## High-Level Architecture
-- Core CLI tool written in C
-- Device simulation and test automation written in Python
-- End-to-end testing using pseudo-terminals (PTY)
+**Phase 0 – Project infrastructure**
 
-## Project Status
-- Specification phase
-- No implementation yet
+At this stage, the project includes:
+- Repository structure
+- Build system (Makefile)
+- CLI entry point
+- Help output and exit codes
 
-## Next Steps
-- Define full project specification
-- Review specification
-- Start implementation
+No serial communication is implemented yet.
+
+## What is NOT implemented yet
+
+- Serial / PTY communication
+- Device simulation
+- Automated tests
+- Advanced argument parsing
+- Logging or JSON output
+
+## Build & Run
+
+```bash
+make
+./serial_lab --help

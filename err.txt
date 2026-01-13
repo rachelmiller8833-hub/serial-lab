@@ -1,0 +1,2 @@
+Error: unknown argument '--s'
+Try: serial_lab --help
