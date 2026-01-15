@@ -1,2 +1,10 @@
-Error: unknown argument '--s'
-Try: serial_lab --help
+Error: missing required option --data
+Usage:
+  serial_lab send --port <path> --data <string> [--timeout <ms>]
+
+Required:
+  --port <path>       Serial port path
+  --data <string>     Data to send
+
+Optional:
+  --timeout <ms>      Timeout in milliseconds
