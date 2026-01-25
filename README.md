@@ -63,6 +63,33 @@ docs/phase-2.md
 
 ---
 
+### ✅ Phase 3 – Serial Read, Timeout & Expect Logic (Completed)
+
+Phase 3 completes the core functionality of the `expect` command.
+
+Implemented features:
+- Opening the serial port for reading
+- Blocking reads using `poll()` (no busy-waiting)
+- Optional timeout handling (`--timeout <ms>`)
+- Monotonic time tracking (`CLOCK_MONOTONIC`)
+- Rolling buffer for streamed data
+- Substring matching across read boundaries
+- Deterministic exit codes:
+  - `0` – match found
+  - `4` – timeout
+  - `3` – I/O error
+- Silent stdout on success
+- Clear and consistent stderr messages on failure
+- Robust resource cleanup using a single `goto cleanup` path
+
+The `expect` command now works end-to-end against real serial devices
+or pseudo-terminals (PTYs), without requiring physical hardware.
+
+For full technical details, see:
+docs/PHASE_3.md
+
+---
+
 ## CLI Examples
 
 ### General help
@@ -78,22 +105,9 @@ Many devices require an EOL sequence to process commands.
 
 ### Expect command
 ```bash
-./serial_lab expect --port /dev/ttyUSB0 --match "OK"
+./serial_lab expect --port /dev/ttyUSB0 --match "OK" --timeout 2000
 ```
-(Note: expect is parsed but not implemented yet)
-
-## What Is NOT Implemented Yet
-
-The following components are intentionally deferred to later phases:
-
-- Reading from the serial port
-- Timeout handling
-- Pattern matching / regex
-- Device simulation
-- Automated tests
-- Logging or structured (e.g. JSON) output
-
----
+The command blocks until the expected data is recieved or the timeout expires
 
 ## Design Principles
 
@@ -124,7 +138,6 @@ make
 ```
 
 ## Planned Next Steps
-- Phase 3: Serial read, timeouts, and matching (`expect`)
 - Phase 4: Device simulation (PTY-based)
-- Phase 5: Automated end-to-end tests
+- Phase 5: Automated end-to-end tests (pytest)
 

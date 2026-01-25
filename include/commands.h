@@ -32,5 +32,6 @@ int usage_error(help_kind_t kind, const char *msg);
 int handle_send(int argc, char **argv);
 int handle_expect(int argc, char **argv);
 int sl_cmd_send(const send_args_t *args);
+int sl_cmd_expect(const expect_args_t *args);
 
 #endif

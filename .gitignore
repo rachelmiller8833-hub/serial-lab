@@ -6,3 +6,12 @@ src/*.o
 *.swp
 *.tmp
 .DS_Store
+
+# Editor / IDE
+.vscode/
+.Clangd
+*.code-workspace
+
+# Generated files
+compile_commands.json
+

@@ -1,5 +1,6 @@
 CC      := gcc
-CFLAGS  := -Wall -Wextra -Werror -std=c11 -Iinclude
+CPPFLAGS:= -D_POSIX_C_SOURCE=200809L
+CFLAGS  := -Wall -Wextra -Werror -std=c11 -Iinclude 
 LDFLAGS :=
 
 TARGET  := serial_lab
